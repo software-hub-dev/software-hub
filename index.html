@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: radial-gradient(circle at center, #1a1a24 0%, #0f0f13 100%);
+            color: #ffffff;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+            font-size: 3rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #00adb5, #00ffd2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 173, 181, 0.3);
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            color: #6c7289;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        /* საძიებო ზოლის სტილი */
+        .search-container {
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            background: rgba(30, 30, 40, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .search-container input:focus {
+            border-color: #00adb5;
+            box-shadow: 0 0 15px rgba(0, 173, 181, 0.4);
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c7289;
+            font-size: 1.2rem;
+        }
+
+        /* კატეგორიების ღილაკების სტილი */
+        .filter-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #eeeeee;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #00adb5;
+            color: #1e1e24;
+            border-color: #00adb5;
+            box-shadow: 0 5px 15px rgba(0, 173, 181, 0.3);
+        }
+
+        /* ბადისებრი კონტეინერი */
+        .app-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .app-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .app-card {
+            background: rgba(30, 30, 40, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+        }
+
+        .app-card:hover {
+            transform: translateY(-10px);
+            background: rgba(35, 35, 48, 0.8);
+        }
+
+        /* ფერები და ნეონის ეფექტები ჰოვერზე */
+        .chrome-card:hover { border-color: #4285F4; box-shadow: 0 15px 35px rgba(66, 133, 244, 0.25); }
+        .discord-card:hover { border-color: #5865F2; box-shadow: 0 15px 35px rgba(88, 101, 242, 0.25); }
+        .messenger-card:hover { border-color: #00B2FF; box-shadow: 0 15px 35px rgba(0, 178, 255, 0.25); }
+        .opera-card:hover { border-color: #FF1B2D; box-shadow: 0 15px 35px rgba(255, 27, 45, 0.25); }
+        .firefox-card:hover { border-color: #FF9400; box-shadow: 0 15px 35px rgba(255, 148, 0, 0.25); }
+        .anydesk-card:hover { border-color: #EF233C; box-shadow: 0 15px 35px rgba(239, 35, 60, 0.25); }
+        .winrar-card:hover { border-color: #4CAF50; box-shadow: 0 15px 35px rgba(76, 175, 80, 0.25); }
+        .vlc-card:hover { border-color: #FF6B35; box-shadow: 0 15px 35px rgba(255, 107, 53, 0.25); }
+        .steam-card:hover { border-color: #1b2838; box-shadow: 0 15px 35px rgba(27, 40, 56, 0.4); }
+        .epic-card:hover { border-color: #ffffff; box-shadow: 0 15px 35px rgba(255, 255, 255, 0.15); }
+        .roblox-card:hover { border-color: #f63737; box-shadow: 0 15px 35px rgba(246, 55, 55, 0.25); }
+        .tlauncher-card:hover { border-color: #3c873a; box-shadow: 0 15px 35px rgba(60, 135, 58, 0.25); }
+        .gemini-card:hover { border-color: #4a90e2; box-shadow: 0 15px 35px rgba(74, 144, 226, 0.25); }
+
+        /* ხატულების ზომები და ჩრდილები */
+        .app-card i {
+            font-size: 65px;
+            margin-bottom: 20px;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .app-card:hover i { transform: scale(1.1); }
+
+        .fa-chrome { color: #4285F4; text-shadow: 0 0 20px rgba(66, 133, 244, 0.3); }
+        .fa-discord { color: #5865F2; text-shadow: 0 0 20px rgba(88, 101, 242, 0.3); }
+        .fa-facebook-messenger { color: #00B2FF; text-shadow: 0 0 20px rgba(0, 178, 255, 0.3); }
+        .fa-opera { color: #FF1B2D; text-shadow: 0 0 20px rgba(255, 27, 45, 0.3); }
+        .fa-firefox-browser { color: #FF9400; text-shadow: 0 0 20px rgba(255, 148, 0, 0.3); }
+        .fa-desktop { color: #EF233C; text-shadow: 0 0 20px rgba(239, 35, 60, 0.3); }
+        .fa-file-zipper { color: #4CAF50; text-shadow: 0 0 20px rgba(76, 175, 80, 0.3); }
+        .fa-video { color: #FF6B35; text-shadow: 0 0 20px rgba(255, 107, 53, 0.3); }
+        .fa-steam { color: #171a21; text-shadow: 0 0 20px rgba(23, 26, 33, 0.5); }
+        .fa-gamepad { color: #ffffff; text-shadow: 0 0 20px rgba(255, 255, 255, 0.2); }
+        .fa-cube { color: #f63737; text-shadow: 0 0 20px rgba(246, 55, 55, 0.3); }
+        .fa-leaf { color: #51b848; text-shadow: 0 0 20px rgba(81, 184, 72, 0.3); }
+        .fa-brain { color: #5ba4e5; text-shadow: 0 0 20px rgba(91, 164, 229, 0.4); }
+
+        .app-card h3 {
+            margin: 10px 0 5px 0;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .download-txt {
+            font-size: 0.85rem;
+            color: #6c7289;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .app-card:hover .download-txt { color: #00adb5; }
+    </style>
+</head>
+<body>
+
+    <h1>Software Hub</h1>
+    <p class="subtitle">Secure and direct download links for your essential apps</p>
+
+    <div class="search-container">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchBar" placeholder="Search applications...">
+    </div>
+
+    <div class="filter-container">
+        <button class="filter-btn active" onclick="filterApps('all')">All</button>
+        <button class="filter-btn" onclick="filterApps('browsers')">Browsers</button>
+        <button class="filter-btn" onclick="filterApps('gaming')">Gaming</button>
+        <button class="filter-btn" onclick="filterApps('tools')">Tools</button>
+        <button class="filter-btn" onclick="filterApps('ai')">AI</button>
+    </div>
+
+    <div class="app-container" id="appContainer">
+
+        <a href="https://www.google.com/chrome/" target="_blank" class="app-link" data-name="google chrome browser" data-category="browsers">
+            <div class="app-card chrome-card">
+                <i class="fab fa-chrome"></i>
+                <h3>Google Chrome</h3>
+                <span class="download-txt">Download Now</span>
+            </div>
+        </a>
+
+        <a href="https://discord.com/download" target="_blank" class="app-link" data-name="discord chat gaming" data-category="gaming">
+            <div class="app-card discord-card">
+                <i class="fab fa-discord"></i>
+                <h3>Discord</h3>
+                <span class="download-txt">Download Now</span>
+            </div>
+        </a>
+
+        <a href="https://www.messenger.com/desktop" target="_blank" class="app-link" data-name="messenger facebook chat" data-category="tools">
+            <div class="app-card messenger-card">
+                <i class="fab fa-facebook-messenger"></i>
+                <h3>Messenger</h3>
+                <span class="download-txt">Download Now</span>
+            </div>
+        </a>
+
+        <a href="https://www.opera.com/download" target="_blank" class="app-link" data-name="opera browser" data-category="browsers">
+            <div class="app-card opera-card">
+                <i class="fab fa-opera"></i>
+                <h3>Opera</h3>
+                <span class="download-txt">Download Now</span>
+            </div>
+        </a>
+
+        <a href="https://www.mozilla.org/firefox/download/thanks/" target="_blank" class="app-link" data-name="firefox browser mozilla" data-category="browsers">
+            <div class="app-card firefox-card">
+                <i class="fab fa-firefox-browser"></i>
+                <h3>Firefox</h3>
+                <span class="download-txt">Download Now</span>
+            </div>
+        </a>
+
+        <a href="https://anydesk.com/en/downloads" target="_blank" class="app-link" data-name="anydesk remote desktop control" data-category="tools">
+            <div class="app-card anydesk-card">
+                <i class="fas fa-desktop"></i>
+                <h3>AnyDesk</h3>
+                <span class="download-txt">Download Now</span>
+            </div>
+        </a>
+
+        <a href="https://www.win-rar.com/download.html" target="_blank" class="app-link" data-name="winrar zip rar unarchive extractor" data-category="tools">
+            <div class="app-card winrar-card">
+                <i class="fas fa-file-zipper"></i>
+                <h3>WinRAR</h3>
+                <span class="download-txt">Download Now</span>
+            </div>
+        </a>
+
+        <a href="https://www.videolan.org/vlc/" target="_blank" class="app-link" data-name="vlc video media player movie" data-category="tools">
+            <div class="app-card vlc-card">
+                <i class="fas fa-video"></i>
+                <h3>VLC Player</h3>
+                <span class="download-txt">Download Now</span>
+            </div>
+        </a>
+
+        <a href="https://store.steampowered.com/about/" target="_blank" class="app-link" data-name="steam games store valved" data-category="gaming">
+            <div class="app-card steam-card">
+                <i class="fab fa-steam"></i>
+                <h3>Steam</h3>
+                <span class="download-txt">Download Now</span>
+            </div>
+        </a>
+
+        <a href="https://store.epicgames.com/en-US/download" target="_blank" class="app-link" data-name="epic games launcher store fortnite" data-category="gaming">
+            <div class="app-card epic-card">
+                <i class="fas fa-gamepad"></i>
+                <h3>Epic Games</h3>
+                <span class="download-txt">Download Now</span>
+            </div>
+        </a>
+
+        <a href="https://www.roblox.com/download" target="_blank" class="app-link" data-name="roblox gaming blocks player" data-category="gaming">
+            <div class="app-card roblox-card">
+                <i class="fas fa-cube"></i>
+                <h3>Roblox</h3>
+                <span class="download-txt">Download Now</span>
+            </div>
+        </a>
+
+        <a href="https://tlauncher.org/en/" target="_blank" class="app-link" data-name="tlauncher minecraft java launcher tl" data-category="gaming">
+            <div class="app-card tlauncher-card">
+                <i class="fas fa-leaf"></i>
+                <h3>TLauncher</h3>
+                <span class="download-txt">Download Now</span>
+            </div>
+        </a>
+
+        <a href="https://gemini.google.com/" target="_blank" class="app-link" data-name="gemini google ai chatbot artificial intelligence" data-category="ai">
+            <div class="app-card gemini-card">
+                <i class="fas fa-brain"></i>
+                <h3>Gemini AI</h3>
+                <span class="download-txt">Open Web App</span>
+            </div>
+        </a>
+
+    </div>
+
+    <script>
+        const searchBar = document.getElementById('searchBar');
+        const appLinks = document.querySelectorAll('.app-link');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        let currentCategory = 'all';
+
+        // საძიებო ფუნქცია
+        searchBar.addEventListener('keyup', (e) => {
+            const searchString = e.target.value.toLowerCase();
+            
+            appLinks.forEach(link => {
+                const name = link.getAttribute('data-name');
+                const category = link.getAttribute('data-category');
+                
+                const matchesSearch = name.includes(searchString);
+                const matchesCategory = currentCategory === 'all' || category === currentCategory;
+
+                if (matchesSearch && matchesCategory) {
+                    link.style.display = 'block';
+                } else {
+                    link.style.display = 'none';
+                }
+            });
+        });
+
+        // კატეგორიების ფილტრაციის ფუნქცია
+        function filterApps(category) {
+            currentCategory = category;
+            
+            // აქტიური ღილაკის ფერის შეცვლა
+            filterBtns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const searchString = searchBar.value.toLowerCase();
+
+            appLinks.forEach(link => {
+                const appCategory = link.getAttribute('data-category');
+                const name = link.getAttribute('data-name');
+
+                const matchesCategory = category === 'all' || appCategory === category;
+                const matchesSearch = name.includes(searchString);
+
+                if (matchesCategory && matchesSearch) {
+                    link.style.display = 'block';
+                } else {
+                    link.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
